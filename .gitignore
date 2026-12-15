@@ -1,0 +1,24 @@
+# downloaded dependencies
+**/node_modules/
+
+# flutter and dart generated files
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+
+# android and gradle generated files
+**/.gradle/
+
+# ios and macos generated files
+**/Flutter/ephemeral/
+**/Flutter/Generated.xcconfig
+**/Flutter/flutter_export_environment.sh
+**/xcuserdata/
+**/*.xcuserstate
+**/Pods/
+**/.symlinks/
+
+# macos
+.DS_Store

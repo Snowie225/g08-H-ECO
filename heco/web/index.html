@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <base href="$FLUTTER_BASE_HREF" />
+    <meta charset="UTF-8" />
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+    <meta name="description" content="H-eco" />
+    <link rel="preconnect" href="https://maps.googleapis.com" />
+    <link rel="preconnect" href="https://maps.gstatic.com" />
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBeDr7ReNWpUKJicDDjF7mO43C_WPKbnbg&loading=async&libraries=marker"
+      async
+      defer
+    ></script>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="heco" />
+    <link rel="apple-touch-icon" href="icons/Icon-192.png" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <title>heco</title>
+    <link rel="manifest" href="manifest.json" />
+    <style id="hide-gm-ui">
+      .gm-style-cc,
+      .gm-style a[href*="https://google.com"],
+      .gm-style div[style*="z-index: 1000000"] {
+        display: none !important;
+      }
+    </style>
+    <script>
+      (function () {
+        const css = document.getElementById("hide-gm-ui").textContent;
+        const inject = (root) => {
+          if (root.querySelector?.("#gm-s")) return;
+          const s = document.createElement("style");
+          s.id = "gm-s";
+          s.textContent = css;
+          root.appendChild(s);
+        };
+        const orig = Element.prototype.attachShadow;
+        Element.prototype.attachShadow = function (init) {
+          const sr = orig.call(this, init);
+          inject(sr);
+          new MutationObserver(() => {
+            if (sr.lastElementChild?.id !== "gm-s") {
+              const s = sr.querySelector("#gm-s");
+              if (s) sr.appendChild(s);
+            }
+          }).observe(sr, { childList: true });
+          return sr;
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <script src="flutter_bootstrap.js" async></script>
+  </body>
+</html>

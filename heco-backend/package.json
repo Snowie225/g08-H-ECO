@@ -1,0 +1,19 @@
+{
+    "name": "h_eco-backend",
+    "version": "1.0.0",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "test": "node --test",
+        "palavra-passe": "node scripts/definir-palavra-passe.js",
+        "previsao": "node previsao/experiencia.js",
+        "testar-api": "node scripts/testar-api.mjs"
+    },
+    "type": "module",
+    "dependencies": {
+        "dotenv": "18.0.9",
+        "express": "5.3.0",
+        "multer": "^2.5.0",
+        "mysql": "2.18.1"
+    }
+}
